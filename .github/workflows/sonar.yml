@@ -1,0 +1,29 @@
+name: SonarCloud Analysis
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+
+permissions:
+  contents: read
+
+jobs:
+  sonar-frontend:
+    name: Sonar Analysis (Site Comemorativo)
+    uses: IFPBEsp/APAE-INFRA/.github/workflows/reusable-sonarqube-node.yml@0f8d838637b0cd2f77a2c9361b3e7b577a4880bf
+    with:
+      project-key: "IFPBEsp_apae-site-comemorativo"
+      organization: "ifpbesp"
+      working-directory: "."
+      node-version: "22"
+      coverage-report-path: "coverage/lcov.info"
+      exclusions: "node_modules/**,.next/**,dist/**,coverage/**"
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
