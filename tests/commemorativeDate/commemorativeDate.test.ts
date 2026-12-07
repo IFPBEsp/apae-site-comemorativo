@@ -37,34 +37,31 @@ describe("Commemorative Date API - Unificada", () => {
 			expect(res.status).toBe(401);
 		});
 
-		it("deve validar nome curto (Linha 16)", async () => {
+		it.each([
+			{
+				caso: "nome curto",
+				body: { name: "Ab", description: "Descrição longa o suficiente", date: "2025-01-01" },
+				mensagem: expect.stringContaining("mínimo 3 caracteres"),
+			},
+			{
+				caso: "descrição curta",
+				body: { name: "Natal", description: "Curta", date: "2025-01-01" },
+				mensagem: expect.stringContaining("mínimo 10 caracteres"),
+			},
+			{
+				caso: "data ausente",
+				body: { name: "Natal", description: "Descrição longa o suficiente" },
+				mensagem: "O campo 'Data' é obrigatório.",
+			},
+		])("deve retornar 400 para $caso", async ({ body, mensagem }) => {
 			const req = new NextRequest("http://l", {
 				method: "POST",
-				body: JSON.stringify({ name: "Ab", description: "Descrição longa o suficiente", date: "2025-01-01" }),
+				body: JSON.stringify(body),
 			});
 			const res = await POST(req);
-			expect(res.status).toBe(400);
-			expect((await res.json()).message).toContain("mínimo 3 caracteres");
-		});
 
-		it("deve validar descrição curta (Linha 24)", async () => {
-			const req = new NextRequest("http://l", {
-				method: "POST",
-				body: JSON.stringify({ name: "Natal", description: "Curta", date: "2025-01-01" }),
-			});
-			const res = await POST(req);
 			expect(res.status).toBe(400);
-			expect((await res.json()).message).toContain("mínimo 10 caracteres");
-		});
-
-		it("deve validar data ausente (Linha 32)", async () => {
-			const req = new NextRequest("http://l", {
-				method: "POST",
-				body: JSON.stringify({ name: "Natal", description: "Descrição longa o suficiente" }),
-			});
-			const res = await POST(req);
-			expect(res.status).toBe(400);
-			expect((await res.json()).message).toBe("O campo 'Data' é obrigatório.");
+			expect(await res.json()).toMatchObject({ message: mensagem });
 		});
 
 		it("deve criar com sucesso (201)", async () => {
