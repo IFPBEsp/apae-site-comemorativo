@@ -155,23 +155,22 @@ Para contribuir com o projeto, siga estas etapas:
 ---
 ## ☁️ Infraestrutura e Deploy
 
-Atualmente, o projeto está hospedado na Vercel (Plano Hobby/Gratuito).
+O projeto roda no cluster k3s da APAE, gerenciado pelo repositório [APAE-INFRA](https://github.com/IFPBEsp/APAE-INFRA).
 
-URL de Produção: https://apae-site-comemorativo.vercel.app/site-comemorativo
+URL de Produção: https://apaeesperanca.org.br/
 
-Conta Vercel: Vinculada ao GitHub do aluno Lucas Gomes, utilizando um e-mail de gerenciamento da APAE.
+Os deploys automáticos da Vercel estão desativados em `vercel.json`. A imagem de contêiner é publicada conforme [a publicação GitOps](docs/gitops-publicacao.md).
 
-### ⚠️ Importante para Próximas Turmas: 
-É necessário planejar a migração da hospedagem para uma conta institucional do IFPB ou uma conta Pro da APAE para facilitar a manutenção e evitar dependência de contas pessoais de ex-alunos.
+O envio de imagens da linha do tempo ainda usa o Vercel Blob (`BLOB_READ_WRITE_TOKEN`). Antes de excluir o projeto na Vercel, migre esse armazenamento.
 
 ### 📞 Contatos Importantes:
-Para acesso a credenciais (Vercel, Banco de Dados), Área Administrativa ou dúvidas sobre o legado:
+Para acesso a credenciais (Vercel Blob, Banco de Dados), Área Administrativa ou dúvidas sobre o legado:
 
 - Scrum Master (Richard Salviano): +55 83 99677-9977
 
 - Product Owner (Patricia Santos): +55 83 99668-5639
 
-- Deploy/Vercel (Lucas Gomes): +55 83 99154-6906
+- Conta Vercel (Lucas Gomes): +55 83 99154-6906
 
 ---
 ## 🔄 Fluxo de Trabalho e Padrões

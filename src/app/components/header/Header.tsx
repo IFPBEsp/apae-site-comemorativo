@@ -266,32 +266,32 @@ export default function Header() {
             >
                 <ul className={styles.menu}>
                     <li>
-                        <Link href={basePath} onClick={handleLinkClick}>
+                        <Link href="/" onClick={handleLinkClick}>
                             Página Inicial
                         </Link>
                     </li>
                     <li>
-                        <Link href={`${basePath}/pages/30anos`} onClick={handleLinkClick}>
+                        <Link href="/pages/30anos" onClick={handleLinkClick}>
                             30 Anos
                         </Link>
                     </li>
                     <li>
-                        <Link href={`${basePath}/pages/datas-comemorativas`} onClick={handleLinkClick}>
+                        <Link href="/pages/datas-comemorativas" onClick={handleLinkClick}>
                             Calendário
                         </Link>
                     </li>
                     <li>
-                        <Link href={`${basePath}/pages/contato`} onClick={handleLinkClick}>
+                        <Link href="/pages/contato" onClick={handleLinkClick}>
                             Contato
                         </Link>
                     </li>
                     <li>
-                        <Link href={`${basePath}/pages/como-ajudar`} onClick={handleLinkClick}>
+                        <Link href="/pages/como-ajudar" onClick={handleLinkClick}>
                             Como Ajudar
                         </Link>
                     </li>
                     <li>
-                        <Link href={`${basePath}/pages/acesso-sistemas`} onClick={handleLinkClick}>
+                        <Link href="/pages/acesso-sistemas" onClick={handleLinkClick}>
                             Acesso aos Sistemas
                         </Link>
                     </li>
