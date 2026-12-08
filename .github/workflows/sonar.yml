@@ -14,7 +14,7 @@ permissions:
 jobs:
   sonar-frontend:
     name: Sonar Analysis (Site Comemorativo)
-    uses: IFPBEsp/APAE-INFRA/.github/workflows/reusable-sonarqube-node.yml@172-feat-configurar-o-sonarcloud-para-analise-estatica-de-codigo-nos-repositorios
+    uses: IFPBEsp/APAE-INFRA/.github/workflows/reusable-sonarqube-node.yml@dev
     with:
       project-key: "apae-site-comemorativo"
       organization: "ifpbesp"
