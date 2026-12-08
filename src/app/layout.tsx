@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Nunito, Baloo_2 } from "next/font/google";
 import "./globals.css";
 import Header from "./components/header/Header";
@@ -15,13 +16,13 @@ const nunito = Nunito({
 	subsets: ["latin"],
 });
 
-export const metadata = {
+export const metadata: Metadata = {
 	title: {
 		default: "APAE Esperança",
 		template: "%s | APAE",
-		description:
-			"Conheça a APAE de Esperança e descubra como apoiamos pessoas com deficiência com amor, respeito e inclusão.",
 	},
+	description:
+		"Conheça a APAE de Esperança e descubra como apoiamos pessoas com deficiência com amor, respeito e inclusão.",
 };
 
 export default function RootLayout({
