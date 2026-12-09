@@ -14,7 +14,7 @@ permissions:
 jobs:
   sonar-frontend:
     name: Sonar Analysis (Site Comemorativo)
-    uses: IFPBEsp/APAE-INFRA/.github/workflows/reusable-sonarqube-node.yml@dev
+    uses: IFPBEsp/APAE-INFRA/.github/workflows/reusable-sonarqube-node.yml@09382ab26d03e93a8842f77dc928124ae54bdd10
     with:
       project-key: "apae-site-comemorativo"
       organization: "ifpbesp"
